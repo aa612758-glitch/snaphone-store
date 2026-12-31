@@ -45,13 +45,21 @@
   </div>
 </section>
 
-<section class="sec soft">
-  <span class="eyb">معرض العلامة</span>
-  <h2>لمحة عن التغليف والهوية</h2>
-  <div class="gal">
-    <figure class="shot"><div class="frame"><img src="../a/bx-golden-l.webp" alt="علبة GOLDEN PLUS - الواجهة" loading="lazy"></div><small>تغليف GOLDEN PLUS</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/bx-golden-r.webp" alt="علبة GOLDEN PLUS - التفاصيل" loading="lazy"></div><small>تفاصيل العبوة</small></figure>
-    <figure class="shot wide"><div class="frame"><img src="../a/brand-golden.webp" alt="الهوية الرسمية لعلامة GOLDEN PLUS" loading="lazy"></div><small>الهوية الرسمية للعلامة</small></figure>
+<section class="sec soft" id="catalog">
+  <div id="catalogRoot" data-brand="golden-plus" data-name="GOLDEN PLUS" data-store="https://www.snapphoneksa.com/landing/ar/products/Golden%20plus">
+    <span class="eyb">كتالوج العلامة</span>
+    <div class="cat-head">
+      <h2>منتجات GOLDEN PLUS</h2>
+      <span class="cat-count" id="catCount">96 منتج</span>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-in" id="catSearch" type="search" placeholder="ابحث باسم المنتج أو رقم الموديل..." aria-label="ابحث في منتجات GOLDEN PLUS">
+      <button type="button" class="search-clr" id="catClear" aria-label="مسح البحث">×</button>
+    </div>
+    <div class="cat-pills" id="catPills"></div>
+    <div class="pgrid" id="catGrid"><div class="empty-st">جارٍ تحميل المنتجات...</div></div>
+    <button type="button" class="load-more" id="catMore" style="display:none">عرض المزيد</button>
   </div>
 </section>
 
@@ -80,5 +88,6 @@
   <a class="go" href="https://www.snapphoneksa.com/landing/ar/products/Golden%20plus" target="_blank" rel="noopener">الذهاب إلى المتجر ←</a>
 </nav>
 </div>
+<script src="brand-catalog.js"></script>
 </body>
 </html>

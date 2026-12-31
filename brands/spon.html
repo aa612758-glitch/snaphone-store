@@ -45,16 +45,21 @@
   </div>
 </section>
 
-<section class="sec soft">
-  <span class="eyb">معرض العلامة</span>
-  <h2>صور من منتجات وتغليف SPON</h2>
-  <div class="gal">
-    <figure class="shot"><div class="frame"><img src="../a/bx-spon-l.webp" alt="علبة SPON" loading="lazy"></div><small>تغليف SPON</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/bx-spon-r.webp" alt="تفاصيل علبة SPON" loading="lazy"></div><small>تصميم العبوة</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/p400205.webp" alt="شواحن SPON" loading="lazy"></div><small>شواحن سريعة</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/p010062.webp" alt="باور بنك SPON" loading="lazy"></div><small>باور بنك</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/p700245.webp" alt="سماعات SPON" loading="lazy"></div><small>سماعات</small></figure>
-    <figure class="shot"><div class="frame"><img src="../a/p600214.webp" alt="شواحن سيارة SPON" loading="lazy"></div><small>شواحن السيارة</small></figure>
+<section class="sec soft" id="catalog">
+  <div id="catalogRoot" data-brand="spon" data-name="SPON" data-store="https://spspon.com/">
+    <span class="eyb">كتالوج العلامة</span>
+    <div class="cat-head">
+      <h2>منتجات SPON</h2>
+      <span class="cat-count" id="catCount">251 منتج</span>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-in" id="catSearch" type="search" placeholder="ابحث باسم المنتج أو رقم الموديل..." aria-label="ابحث في منتجات SPON">
+      <button type="button" class="search-clr" id="catClear" aria-label="مسح البحث">×</button>
+    </div>
+    <div class="cat-pills" id="catPills"></div>
+    <div class="pgrid" id="catGrid"><div class="empty-st">جارٍ تحميل المنتجات...</div></div>
+    <button type="button" class="load-more" id="catMore" style="display:none">عرض المزيد</button>
   </div>
 </section>
 
@@ -83,5 +88,6 @@
   <a class="go" href="https://spspon.com/" target="_blank" rel="noopener">الذهاب إلى المتجر ←</a>
 </nav>
 </div>
+<script src="brand-catalog.js"></script>
 </body>
 </html>
