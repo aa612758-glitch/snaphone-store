@@ -4,7 +4,14 @@
     {slug:'spon', name:'SPON', color:'#E55A24', page:'brands/spon.html', store:'https://spspon.com/'},
     {slug:'isnup', name:'iSNUP', color:'#4B6087', page:'brands/isnup.html', store:'https://isnupksa.com/'},
     {slug:'golden-plus', name:'GOLDEN PLUS', color:'#C4911F', page:'brands/golden-plus.html', store:'https://www.snapphoneksa.com/landing/ar/products/Golden%20plus'},
-    {slug:'s-top', name:'S-TOP', color:'#EE9A2C', page:'brands/s-top.html', store:'https://www.snapphoneksa.com/landing/ar/products/S%20Top'}
+    {slug:'s-top', name:'S-TOP', color:'#EE9A2C', page:'brands/s-top.html', store:'https://www.snapphoneksa.com/landing/ar/products/S%20Top'},
+    {slug:'xlord', name:'XLORD', color:'#A62426', page:'brands/xlord.html', store:'https://xlord.sa/shop/'}
+  ];
+
+  const XLORD_ITEMS = [
+    {m:'XLORD-VIP', c:'بكجات الحماية', n:'بكج الحماية المتكامل من XLORD — ضمان ضد الكسر مدى الحياة', i:['a/bx-xlord-l.webp'], _local:true},
+    {m:'XLORD-PRO', c:'أفلام حماية الشاشة', n:'أفلام حماية شاشة XLORD المقاومة للصدمات والخدوش', i:['a/bx-xlord-r.webp'], _local:true},
+    {m:'XLORD-SHOP', c:'المتجر الرسمي', n:'تصفّح جميع منتجات وبكجات XLORD في المتجر الرسمي', i:['a/lg-xlord.webp'], _local:true, _ext:'https://xlord.sa/shop/'}
   ];
 
   let catalogPromise = null;
@@ -18,12 +25,13 @@
 
   function loadCatalog(){
     if(catalogPromise) return catalogPromise;
-    catalogPromise = Promise.all(BRANDS.map(b =>
-      fetch(`brands/data/${b.slug}.json`)
+    catalogPromise = Promise.all(BRANDS.map(b => {
+      if(b.slug === 'xlord') return Promise.resolve(XLORD_ITEMS.map(p => ({...p, _b: b})));
+      return fetch(`brands/data/${b.slug}.json`)
         .then(r => r.ok ? r.json() : [])
         .then(arr => arr.map(p => ({...p, _b: b})))
-        .catch(() => [])
-    )).then(groups => {
+        .catch(() => []);
+    })).then(groups => {
       allProducts = groups.flat();
       return allProducts;
     });
@@ -86,15 +94,20 @@
       return;
     }
     const top = list.slice(0, 30);
-    gRes.innerHTML = top.map(p => `
-      <a class="st-item" href="${p._b.page}#catalog">
-        <div class="th"><img src="${imgUrl(p.i[0])}" alt="${esc(p.n)}" loading="lazy" decoding="async"></div>
+    gRes.innerHTML = top.map(p => {
+      const href = p._ext || `${p._b.page}#catalog`;
+      const extra = p._ext ? ' target="_blank" rel="noopener"' : '';
+      const src = p._local ? p.i[0] : imgUrl(p.i[0]);
+      return `
+      <a class="st-item" href="${href}"${extra}>
+        <div class="th"><img src="${src}" alt="${esc(p.n)}" loading="lazy" decoding="async"></div>
         <div>
           <div class="tags"><span class="bdg" style="background:${p._b.color}">${esc(p._b.name)}</span><span class="cat">${esc(p.c)}</span></div>
           <div class="nm">${esc(p.n || p.m)}</div>
           ${p.m ? `<span class="mc">#${esc(p.m)}</span>` : ''}
         </div>
-      </a>`).join('') + (list.length > 30 ? `<div class="st-empty" style="padding:12px">يتم عرض أول 30 نتيجة — اكتب كلمة أدق لتصفية ${list.length} منتج</div>` : '');
+      </a>`;
+    }).join('') + (activeBrand === 'xlord' ? `<div class="st-empty" style="padding:14px"><a href="https://xlord.sa/shop/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(160deg,#B3302F,#861A1E);color:#fff;padding:10px 18px;border-radius:999px;font-weight:900">فتح متجر XLORD الرسمي ←</a></div>` : '') + (list.length > 30 ? `<div class="st-empty" style="padding:12px">يتم عرض أول 30 نتيجة — اكتب كلمة أدق لتصفية ${list.length} منتج</div>` : '');
   }
 
   function openSearch(){
@@ -250,8 +263,8 @@
       if(hits.length){
         const sample = hits.slice(0, 4);
         const cardsHtml = `<div class="ai-cards">${sample.map(p => `
-          <a class="ai-pc" href="${p._b.page}#catalog">
-            <img src="${imgUrl(p.i[0])}" alt="${esc(p.n)}" loading="lazy">
+          <a class="ai-pc" href="${p._ext || p._b.page + '#catalog'}"${p._ext ? ' target="_blank" rel="noopener"' : ''}>
+            <img src="${p._local ? p.i[0] : imgUrl(p.i[0])}" alt="${esc(p.n)}" loading="lazy">
             <div><b>${esc(p.n || p.m)}</b><small>${esc(p._b.name)} · ${esc(p.c)}${p.m ? ' · #' + esc(p.m) : ''}</small></div>
           </a>`).join('')}</div>
           <div class="ai-links"><a href="${sample[0]._b.page}#catalog">عرض الكل (${hits.length} منتج)</a><a class="alt" href="${CATALOG_BASE}" target="_blank" rel="noopener">الكتالوج الكامل</a></div>`;
