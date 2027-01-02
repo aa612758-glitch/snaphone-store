@@ -9,6 +9,7 @@
     padding-bottom:0;
     box-shadow:none;
     background:#fff;
+    overflow:visible;
   }
 
   /* Desktop Header */
