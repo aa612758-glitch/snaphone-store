@@ -76,7 +76,7 @@
     max-width:470px;
     aspect-ratio:1/1;
     margin:0;
-    border-radius:30px;
+    border-radius:0;
     background:#170a28;
     border:1px solid rgba(255,255,255,.16);
     box-shadow:
