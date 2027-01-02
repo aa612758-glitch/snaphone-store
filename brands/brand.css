@@ -634,3 +634,100 @@ h2{
 }
 .pacts .go-s{background:var(--b-grad);color:#fff}
 .pacts .go-c{background:var(--b-soft);color:var(--b-dark);border:1px solid var(--b-border)}
+
+/* Full Responsive Desktop & Tablet Experience for Brand Pages */
+@media (min-width: 768px){
+  body{background:var(--b-soft)}
+  .app{
+    width:100%;
+    max-width:none;
+    padding-bottom:0;
+    box-shadow:none;
+  }
+  .top{
+    padding:12px max(28px, calc(50% - 570px));
+  }
+  .sn-logo{height:40px}
+  .back{font-size:14px;padding:8px 16px}
+  .back:hover{background:#fff}
+
+  .hero{
+    padding:52px max(28px, calc(50% - 570px)) 48px;
+  }
+  .emblem{width:124px;height:124px;margin-bottom:18px}
+  .hero h1{font-size:40px}
+  .hero p{max-width:620px;font-size:17.5px;margin-bottom:24px}
+  .hero-cta{min-height:52px;padding:0 30px;font-size:16px}
+  .hero-cta:hover{transform:translateY(-2px)}
+
+  .sec{
+    padding:48px max(28px, calc(50% - 570px));
+  }
+  h2{font-size:28px;margin-bottom:12px}
+  .lead{font-size:16.5px;max-width:780px;margin-bottom:22px}
+
+  .feats{grid-template-columns:repeat(3, 1fr);gap:14px}
+  .feat{padding:18px 16px}
+  .feat b{font-size:15.5px}
+  .feat span{font-size:13.5px}
+
+  /* Catalog Search, Pills & Grid on Tablet/Desktop */
+  .search-wrap{max-width:520px}
+  .cat-pills{margin:0 0 18px;padding:2px 0 4px;flex-wrap:wrap;overflow:visible}
+  .pgrid{grid-template-columns:repeat(3, 1fr);gap:16px}
+  .pcard:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 28px -16px var(--b-shadow);
+  }
+  .pcard:hover .thumb img{transform:scale(1.04)}
+  .pcard .pbody{padding:12px 14px 14px}
+  .pcard .pname{font-size:14px}
+  .load-more{max-width:340px;margin:22px auto 0}
+
+  /* XLORD / Brand Gallery */
+  .gal{grid-template-columns:repeat(3, 1fr);gap:16px}
+  .shot.wide{grid-column:auto;padding:14px 10px 10px}
+  .shot .frame,.shot.wide .frame{height:200px}
+  .shot img,.shot.wide img{max-height:165px}
+
+  /* CTA Box */
+  .cta-box{
+    padding:34px 32px;
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:12px 14px;
+    align-items:center;
+    text-align:right;
+  }
+  .cta-box h3{grid-column:1;margin:0;font-size:24px}
+  .cta-box p{grid-column:1;margin:0;font-size:15px}
+  .cta-box .btn-store{grid-column:2;grid-row:1 / span 2;width:auto;padding:0 26px;white-space:nowrap}
+  .cta-box .btn-ws{grid-column:3;grid-row:1 / span 2;width:auto;margin:0;padding:0 20px;min-height:50px;white-space:nowrap}
+
+  /* Product Detail Modal: Centered 2-Column Dialog */
+  .pmod{align-items:center;padding:24px}
+  .psheet{
+    width:min(820px, 100%);
+    max-height:88vh;
+    border-radius:24px;
+    padding:22px 26px 26px;
+    display:grid;
+    grid-template-columns:340px 1fr;
+    column-gap:26px;
+    align-content:start;
+  }
+  .psheet .phead{grid-column:1 / -1}
+  .psheet .pstage{grid-column:1;grid-row:2 / span 3;margin-bottom:10px}
+  .psheet .pthumbs{grid-column:1;grid-row:5;margin-bottom:0}
+  .psheet .pmeta{grid-column:2;grid-row:2;align-self:start}
+  .psheet h3{grid-column:2;grid-row:3;font-size:21px}
+  .psheet .pdesc{grid-column:2;grid-row:4;max-height:240px;overflow-y:auto}
+  .psheet .pacts{grid-column:2;grid-row:5;align-self:end}
+
+  /* Hide mobile sticky bottom bar on desktop */
+  .bar{display:none}
+}
+
+@media (min-width: 1060px){
+  .pgrid{grid-template-columns:repeat(4, 1fr)}
+}

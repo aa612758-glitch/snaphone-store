@@ -356,3 +356,43 @@
   cursor:pointer;
   flex:none;
 }
+
+/* Desktop Responsive Overrides for Global Search & AI Bot */
+@media (min-width: 768px){
+  .ai-fab{
+    bottom:26px;
+    left:26px;
+    height:52px;
+    padding:0 18px 0 14px;
+    font-size:14px;
+  }
+  .ai-fab:hover{transform:translateY(-2px)}
+
+  .st-ov{
+    align-items:center;
+    padding:24px;
+  }
+  #searchModal .st-sheet{
+    width:min(760px, 100%);
+    height:min(82vh, 720px);
+    border-radius:24px;
+  }
+  #searchModal .st-sres{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    padding:12px 16px 20px;
+  }
+  #searchModal .st-empty{grid-column:1 / -1}
+  .st-item:hover{border-color:#4A2872;box-shadow:0 10px 20px -14px rgba(74,40,114,.35)}
+
+  #aiModal{
+    align-items:flex-end;
+    justify-content:flex-start;
+    padding:24px;
+  }
+  #aiModal .st-sheet{
+    width:420px;
+    height:min(78vh, 640px);
+    border-radius:24px;
+  }
+}
